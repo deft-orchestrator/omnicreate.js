@@ -1,11 +1,13 @@
 export class AnimationManager {
-    constructor() {
+    constructor(project) {
+        this.project = project; // Keep a reference to the project
         this.activeAnimations = [];
     }
 
-    // Add a new animation to be processed
+    // Add a new animation to be processed and ensure the loop is running
     addAnimation(animation) {
         this.activeAnimations.push(animation);
+        this.project._startLoopIfNeeded(); // Tell the project to wake up
     }
 
     // Update all active animations

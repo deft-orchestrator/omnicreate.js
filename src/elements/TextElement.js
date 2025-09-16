@@ -1,8 +1,23 @@
 import { Element } from './Element.js';
 
+// Basic sanitizer to prevent rendering unintended HTML.
+const sanitize = (str) => {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#x27;',
+        "/": '&#x2F;',
+    };
+    const reg = /[&<>"'/]/ig;
+    return str.replace(reg, (match)=>(map[match]));
+};
+
 export class TextElement extends Element {
     constructor(options = {}, animationManager) {
         super(options, animationManager);
+        // The content is stored raw, and sanitized upon rendering.
         this.content = options.content || '';
         this.fontSize = options.fontSize || 16;
         this.fontFamily = options.fontFamily || 'sans-serif';
@@ -33,7 +48,9 @@ export class TextElement extends Element {
             context.textBaseline = 'middle';
         }
 
-        context.fillText(this.content, renderX, renderY);
+        // Sanitize the content right before rendering it to the canvas.
+        const sanitizedContent = sanitize(this.content);
+        context.fillText(sanitizedContent, renderX, renderY);
 
         context.restore();
     }
