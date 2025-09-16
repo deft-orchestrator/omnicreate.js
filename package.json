@@ -1,0 +1,17 @@
+{
+    "name": "omnicreate",
+    "version": "0.1.0",
+    "description": "A creative coding library for crafting dynamic and interactive media.",
+    "main": "dist/omnicreate.js",
+    "type": "module",
+    "scripts": {
+        "build": "echo 'Build script not implemented yet'"
+    },
+    "keywords": [
+        "creative-coding",
+        "animation",
+        "canvas"
+    ],
+    "author": "",
+    "license": "ISC"
+}
