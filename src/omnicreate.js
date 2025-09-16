@@ -45,7 +45,7 @@ class Project {
         this.context = this.canvas.getContext('2d');
         targetElement.appendChild(this.canvas);
 
-        this.animationManager = new AnimationManager();
+        this.animationManager = new AnimationManager(this); // Pass project reference
         this.scenes = [];
         this.activeScene = null;
 
@@ -70,7 +70,13 @@ class Project {
         return scene;
     }
 
+    // This can be called manually, but the loop will also start automatically
     play() {
+        this._startLoopIfNeeded();
+    }
+
+    // Internal method to start the loop only if it's not already running
+    _startLoopIfNeeded() {
         if (this.isRunning) return;
         this.isRunning = true;
         this.lastTime = performance.now();
@@ -78,6 +84,7 @@ class Project {
     }
 
     _loop(currentTime) {
+        // The loop can be stopped from outside by setting isRunning to false
         if (!this.isRunning) return;
 
         const deltaTime = currentTime - this.lastTime;
@@ -92,7 +99,12 @@ class Project {
             this.activeScene.render(this.context, this.canvas);
         }
 
-        requestAnimationFrame(this._loop);
+        // If there are no more animations, stop the loop
+        if (this.animationManager.activeAnimations.length > 0) {
+            requestAnimationFrame(this._loop);
+        } else {
+            this.isRunning = false;
+        }
     }
 }
 

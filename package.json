@@ -5,7 +5,9 @@
     "main": "dist/omnicreate.js",
     "type": "module",
     "scripts": {
-        "build": "echo 'Build script not implemented yet'"
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
     },
     "keywords": [
         "creative-coding",
@@ -13,5 +15,8 @@
         "canvas"
     ],
     "author": "",
-    "license": "ISC"
+    "license": "ISC",
+    "devDependencies": {
+        "vite": "^5.3.1"
+    }
 }

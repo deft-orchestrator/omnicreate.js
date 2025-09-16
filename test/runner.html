@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OmniCreate.js Test Runner</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        pre { background-color: #eee; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>OmniCreate.js Test Runner</h1>
+    <div id="test-results"></div>
+
+    <script type="module">
+        // Import the test runner and the test files
+        import { runTests } from './minitest.js';
+        import './AnimationManager.test.js';
+        // Add more test files here as they are created
+
+        // Run all the collected tests
+        runTests();
+    </script>
+</body>
+</html>
